@@ -1,0 +1,21 @@
+services:
+  matterjs-server:
+    image: ghcr.io/matter-js/matterjs-server:1.6.2
+    container_name: matterjs-server
+    restart: unless-stopped
+    # Matter needs host networking: mDNS/multicast discovery and IPv6 do not
+    # work through a bridge network.
+    network_mode: host
+    environment:
+      # Talk to the host Bluetooth stack over D-Bus so BLE works unprivileged.
+      - NOBLE_BINDINGS=dbus
+      - BLUETOOTH_ADAPTER=${BLUETOOTH_ADAPTER:-}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - /run/dbus:/run/dbus:ro
+    labels:
+      traefik.enable: "false"
+      runtipi.managed: "true"
+
+x-runtipi:
+  schema_version: 2

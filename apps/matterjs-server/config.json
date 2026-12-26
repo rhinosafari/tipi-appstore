@@ -1,0 +1,37 @@
+{
+  "name": "Matter.js Server",
+  "id": "matterjs-server",
+  "available": true,
+  "short_desc": "Matter controller server built on matter.js. Drop-in replacement for the Python Matter Server.",
+  "author": "Open Home Foundation",
+  "port": 5580,
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "description": "The Open Home Foundation Matter Server, built on the matter.js TypeScript SDK. It implements a Matter controller server over WebSockets (same API as the archived Python Matter Server), is CSA-certified and ships a web dashboard for nodes, fabrics and OTA updates. Point Home Assistant or any other controller at ws://<host>:5580/ws.",
+  "tipi_version": 1,
+  "version": "1.6.2",
+  "source": "https://github.com/matter-js/matterjs-server",
+  "website": "https://www.openhomefoundation.org/",
+  "exposable": false,
+  "no_gui": true,
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798319041867,
+  "updated_at": 1798319041867,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Bluetooth adapter HCI ID (optional)",
+      "placeholder": "0",
+      "hint": "HCI ID of a local Bluetooth adapter (e.g. 0 for hci0) for BLE commissioning through the host D-Bus. Leave empty to keep BLE disabled.",
+      "required": false,
+      "env_variable": "BLUETOOTH_ADAPTER"
+    }
+  ],
+  "$schema": "https://schemas.runtipi.io/app-info.json"
+}
