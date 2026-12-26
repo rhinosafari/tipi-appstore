@@ -1,0 +1,11 @@
+services:
+  whoami:
+    image: traefik/whoami:v1.11.0
+    container_name: whoami
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+
+x-runtipi:
+  schema_version: 2
