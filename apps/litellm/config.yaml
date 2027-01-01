@@ -1,0 +1,8 @@
+# LiteLLM proxy config for Runtipi.
+# Models are stored in the database (STORE_MODEL_IN_DB=True) — do not
+# add a model_list here; manage models via the UI / /model/new instead.
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  # Only database users (and SSO, if ever enabled) can sign in to the
+  # Admin UI. UI_USERNAME/UI_PASSWORD and the master key are rejected.
+  disable_env_credential_login: true
