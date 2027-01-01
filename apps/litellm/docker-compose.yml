@@ -3,9 +3,7 @@ services:
     image: ghcr.io/berriai/litellm:main-latest
     container_name: litellm
     restart: unless-stopped
-    # No config file mount: Runtipi creates ${APP_DATA_DIR}/config.yaml as a
-    # directory, so the proxy generates its config at startup instead.
-    command: ["sh", "-c", "printf '%s\\n' 'general_settings:' '  master_key: os.environ/LITELLM_MASTER_KEY' '  disable_env_credential_login: true' > /tmp/config.yaml && exec litellm --config /tmp/config.yaml --port 4000 --detailed_debug"]
+    command: --config /app/config/config.yaml --port 4000 --detailed_debug
     environment:
       - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY}
       - DATABASE_URL=postgresql://litellm:${POSTGRES_PASSWORD}@postgres:5432/litellm
@@ -15,6 +13,12 @@ services:
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - GOOGLE_API_KEY=${GEMINI_API_KEY:-}
       - GROQ_API_KEY=${GROQ_API_KEY:-}
+    volumes:
+      # Directory mount (not a file): Docker/Runtipi would create a
+      # ${APP_DATA_DIR}/config.yaml source as a directory. The config
+      # file lives at ${APP_DATA_DIR}/config/config.yaml on koplex;
+      # canonical copy is apps/litellm/config.yaml in this repo.
+      - ${APP_DATA_DIR}/config:/app/config:ro
     depends_on:
       postgres:
         condition: service_healthy
