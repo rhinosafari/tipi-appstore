@@ -1,0 +1,65 @@
+{
+  "name": "LiteLLM",
+  "id": "litellm",
+  "available": true,
+  "short_desc": "OpenAI-compatible proxy that routes requests to 100+ LLM providers.",
+  "author": "BerriAI",
+  "port": 8400,
+  "categories": ["ai", "utilities"],
+  "description": "LiteLLM is an OpenAI-compatible proxy server that gives one API for 100+ LLM providers (OpenAI, Anthropic, Google, Groq, Azure, Bedrock, Ollama, and more). It adds virtual keys, spending limits, load balancing, fallbacks and a web UI on top of a bundled PostgreSQL database.",
+  "tipi_version": 1,
+  "version": "main-latest",
+  "source": "https://github.com/BerriAI/litellm",
+  "website": "https://docs.litellm.ai/",
+  "exposable": true,
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1767225600000,
+  "updated_at": 1767225600000,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "LiteLLM Master Key",
+      "min": 32,
+      "encoding": "hex",
+      "hint": "Admin key for the proxy and web UI (sent as Authorization: Bearer <key>). Keep it secret - it can create virtual keys.",
+      "env_variable": "LITELLM_MASTER_KEY"
+    },
+    {
+      "type": "random",
+      "label": "PostgreSQL Password",
+      "min": 32,
+      "encoding": "hex",
+      "env_variable": "POSTGRES_PASSWORD"
+    },
+    {
+      "type": "password",
+      "label": "OpenAI API Key (optional)",
+      "placeholder": "sk-...",
+      "required": false,
+      "env_variable": "OPENAI_API_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Anthropic API Key (optional)",
+      "placeholder": "sk-ant-...",
+      "required": false,
+      "env_variable": "ANTHROPIC_API_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Google Gemini API Key (optional)",
+      "placeholder": "AIza...",
+      "required": false,
+      "env_variable": "GEMINI_API_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Groq API Key (optional)",
+      "placeholder": "gsk_...",
+      "required": false,
+      "env_variable": "GROQ_API_KEY"
+    }
+  ],
+  "$schema": "https://schemas.runtipi.io/app-info.json"
+}
