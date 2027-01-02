@@ -12,7 +12,7 @@ services:
       - PING=1
       - EXEC=1
       - POST=1
-      - DELETE=0
+      - DELETE=1
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
@@ -49,7 +49,7 @@ services:
 
 networks:
   cloudflare-net:
-    name: dockflare-cloudflare-net
+    name: cloudflare-net
   dockflare-internal:
     name: dockflare-internal
     internal: true
