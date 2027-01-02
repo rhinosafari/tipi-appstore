@@ -14,8 +14,10 @@ services:
       - ${APP_DATA_DIR}/data:/data
       - /run/dbus:/run/dbus:ro
     labels:
-      traefik.enable: "false"
       runtipi.managed: "true"
+    x-runtipi:
+      is_main: true
+      internal_port: 5580
 
 x-runtipi:
   schema_version: 2

@@ -14,8 +14,7 @@
   "version": "1.6.2",
   "source": "https://github.com/matter-js/matterjs-server",
   "website": "https://www.openhomefoundation.org/",
-  "exposable": false,
-  "no_gui": true,
+  "exposable": true,
   "supported_architectures": [
     "arm64",
     "amd64"
