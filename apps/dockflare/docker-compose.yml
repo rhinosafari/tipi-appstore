@@ -1,0 +1,84 @@
+services:
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:3.4
+    container_name: dockflare-socket-proxy
+    restart: unless-stopped
+    logging:
+      driver: "none"
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - CONTAINERS=1
+      - EVENTS=1
+      - NETWORKS=1
+      - IMAGES=1
+      - POST=1
+      - PING=1
+      - INFO=1
+      - EXEC=1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - dockflare-internal
+
+  dockflare-init:
+    image: alpine:3.24
+    command: ["sh", "-c", "chown -R 65532:65532 /app/data"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    networks:
+      - dockflare-internal
+    restart: "no"
+
+  dockflare:
+    image: alplat/dockflare:stable
+    container_name: dockflare
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - REDIS_DB_INDEX=0
+      - DOCKER_HOST=tcp://docker-socket-proxy:2375
+      - CLOUDFLARED_NETWORK_NAME=cloudflare-net
+      - INTERNAL_BOOTSTRAP_SECRET=${INTERNAL_BOOTSTRAP_SECRET}
+    depends_on:
+      docker-socket-proxy:
+        condition: service_started
+      dockflare-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5000/ >/dev/null || exit 1"]
+      interval: 1m30s
+      timeout: 5s
+      retries: 2
+      start_period: 30s
+    networks:
+      - cloudflare-net
+      - dockflare-internal
+    x-runtipi:
+      is_main: true
+      internal_port: 5000
+
+  redis:
+    image: redis:7-alpine
+    container_name: dockflare-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    logging:
+      driver: "none"
+    volumes:
+      - ${APP_DATA_DIR}/data/redis:/data
+    networks:
+      - dockflare-internal
+
+networks:
+  cloudflare-net:
+    name: dockflare-cloudflare-net
+  dockflare-internal:
+    name: dockflare-internal
+    internal: true
+
+x-runtipi:
+  schema_version: 2

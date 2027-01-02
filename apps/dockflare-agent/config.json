@@ -1,0 +1,66 @@
+{
+  "name": "DockFlare Agent",
+  "id": "dockflare-agent",
+  "available": true,
+  "short_desc": "Remote Docker host agent for a DockFlare master: watches containers and executes tunnel commands.",
+  "author": "ChrispyBacon-dev",
+  "port": 8389,
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "description": "DockFlare Agent runs on remote Docker hosts in a multi-server deployment. It streams host-local container events to a central DockFlare master, which owns policy and Cloudflare configuration, and executes tunnel commands on the host. Point it at your DockFlare master with a master-issued agent API key. It has no web UI; the port exposes only its /health endpoint.",
+  "tipi_version": 1,
+  "version": "v3.1.7",
+  "source": "https://github.com/ChrispyBacon-dev/DockFlare",
+  "website": "https://dockflare.app/docs/multi-server-agent",
+  "exposable": false,
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798859200000,
+  "updated_at": 1798859200000,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "url",
+      "label": "DockFlare Master URL",
+      "placeholder": "https://dockflare.example.com",
+      "required": true,
+      "hint": "Public or internal URL of the DockFlare master, without a trailing path.",
+      "env_variable": "DOCKFLARE_MASTER_URL"
+    },
+    {
+      "type": "password",
+      "label": "DockFlare Agent API Key",
+      "placeholder": "agent_api_key_goes_here",
+      "required": true,
+      "hint": "API key issued for this agent in the DockFlare master web UI.",
+      "env_variable": "DOCKFLARE_API_KEY"
+    },
+    {
+      "type": "text",
+      "label": "Agent Display Name (optional)",
+      "placeholder": "Production Server",
+      "required": false,
+      "env_variable": "AGENT_DISPLAY_NAME"
+    },
+    {
+      "type": "text",
+      "label": "Cloudflare Access Client ID (optional)",
+      "placeholder": "",
+      "required": false,
+      "hint": "Service-token client ID if the master is behind Cloudflare Access.",
+      "env_variable": "CF_ACCESS_CLIENT_ID"
+    },
+    {
+      "type": "password",
+      "label": "Cloudflare Access Client Secret (optional)",
+      "placeholder": "",
+      "required": false,
+      "env_variable": "CF_ACCESS_CLIENT_SECRET"
+    }
+  ],
+  "$schema": "https://schemas.runtipi.io/app-info.json"
+}

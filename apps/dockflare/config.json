@@ -1,0 +1,36 @@
+{
+  "name": "DockFlare",
+  "id": "dockflare",
+  "available": true,
+  "short_desc": "Automate Cloudflare Tunnel ingress and Zero Trust Access policies from Docker labels.",
+  "author": "ChrispyBacon-dev",
+  "port": 8388,
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "description": "DockFlare is a self-hosted ingress and access-control plane for Cloudflare Tunnel environments. It translates Docker labels, manual rules from the web UI and optional remote agents into Cloudflare Tunnel ingress rules, DNS records and Zero Trust Access policies, reconciling desired state continuously so services are exposed without repetitive dashboard work.",
+  "tipi_version": 1,
+  "version": "v3.1.7",
+  "source": "https://github.com/ChrispyBacon-dev/DockFlare",
+  "website": "https://dockflare.app",
+  "exposable": true,
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798859200000,
+  "updated_at": 1798859200000,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Internal Bootstrap Secret",
+      "min": 32,
+      "encoding": "hex",
+      "hint": "Shared secret used by DockFlare and its companion services to authenticate internal bootstrap requests. Keep it secret.",
+      "env_variable": "INTERNAL_BOOTSTRAP_SECRET"
+    }
+  ],
+  "$schema": "https://schemas.runtipi.io/app-info.json"
+}
