@@ -7,14 +7,14 @@
   "port": 8400,
   "categories": ["ai", "utilities"],
   "description": "LiteLLM is an OpenAI-compatible proxy server that gives one API for 100+ LLM providers (OpenAI, Anthropic, Google, Groq, Azure, Bedrock, Ollama, and more). It adds virtual keys, spending limits, load balancing, fallbacks and a web UI on top of a bundled PostgreSQL database.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "v1.116.0",
   "source": "https://github.com/BerriAI/litellm",
   "website": "https://docs.litellm.ai/",
   "exposable": true,
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1767225600000,
-  "updated_at": 1798588639000,
+  "updated_at": 1798859125926,
   "dynamic_config": true,
   "form_fields": [
     {
